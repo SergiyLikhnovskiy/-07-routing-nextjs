@@ -1,6 +1,5 @@
 "use client";
-import css from "./page.module.css";
-import { useState } from "react";
+import css from "./Notes.module.css";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useDebouncedCallback } from "use-debounce";
 import { fetchNotes } from "@/lib/api";
@@ -11,17 +10,23 @@ import Modal from "@/components/Modal/Modal";
 import NoteForm from "@/components/NoteForm/NoteForm";
 import Loader from "@/components/Loader/Loader";
 import Error from "./error";
+import { useState } from "react";
+import { NoteTag } from "@/types/note";
 
-function NotesClient() {
+interface NotesClientProps {
+  tag?: NoteTag;
+}
+
+function NotesClient({ tag }: NotesClientProps) {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const { data, isError, isLoading, error } = useQuery({
     queryKey: ["notes", query, page],
-    queryFn: () => fetchNotes({ page, search: query, perPage: 12 }),
+    queryFn: () => fetchNotes({ page, search: query, perPage: 12, tag }),
     placeholderData: keepPreviousData,
-    refetchOnMount: false,
+    // refetchOnMount: false,
   });
 
   const notes = data?.notes ?? [];

@@ -3,7 +3,7 @@ import css from "./Modal.module.css";
 import { createPortal } from "react-dom";
 
 interface modalProps {
-  children: React.ReactNode;
+  children?: React.ReactNode;
   onClose: () => void;
 }
 

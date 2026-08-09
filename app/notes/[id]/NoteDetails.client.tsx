@@ -3,7 +3,7 @@ import { fetchNoteById } from "@/lib/api";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import css from "./NoteDetail.module.css";
+import css from "./NoteDetails.module.css";
 
 export default function NoteDetailsClient() {
   const { id } = useParams<{ id: string }>();
@@ -20,7 +20,7 @@ export default function NoteDetailsClient() {
 
   console.log(note);
   if (isLoading) return <p>Loading...</p>;
-  if (isError || !note) return <p>Error loading note</p>;
+  if (isError || !note) return <p>Error loading note...</p>;
   return (
     <div className={css.container}>
       <div className={css.item}>
@@ -30,7 +30,7 @@ export default function NoteDetailsClient() {
         <p className={css.content}>{note.content}</p>
         <p className={css.date}>{note.createdAt}</p>
       </div>
-      <Link className={css.button} href="/notes">
+      <Link className={css.button} href="/notes/filter/all">
         Back to notes
       </Link>
     </div>
