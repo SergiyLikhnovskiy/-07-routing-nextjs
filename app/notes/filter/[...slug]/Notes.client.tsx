@@ -23,7 +23,7 @@ function NotesClient({ tag }: NotesClientProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const { data, isError, isLoading, error } = useQuery({
-    queryKey: ["notes", query, page],
+    queryKey: ["notes", tag, query, page],
     queryFn: () => fetchNotes({ page, search: query, perPage: 12, tag }),
     placeholderData: keepPreviousData,
     // refetchOnMount: false,
