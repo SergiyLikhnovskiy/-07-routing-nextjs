@@ -37,7 +37,7 @@ export default function NotesPreviewClient() {
           <p className={css.content}>{note.content}</p>
           <p className={css.date}>{note.createdAt}</p>
         </div>
-        <button className={css.button} onClick={close}>
+        <button className={css.button} onClick={handleCloseModal}>
           Back to notes
         </button>
       </div>
