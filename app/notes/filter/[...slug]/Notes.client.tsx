@@ -26,7 +26,7 @@ function NotesClient({ tag }: NotesClientProps) {
     queryKey: ["notes", tag, query, page],
     queryFn: () => fetchNotes({ page, search: query, perPage: 12, tag }),
     placeholderData: keepPreviousData,
-    // refetchOnMount: false,
+    refetchOnMount: false,
   });
 
   const notes = data?.notes ?? [];
